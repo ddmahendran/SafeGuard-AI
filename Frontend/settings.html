@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | SafeGuard AI</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body class="app-page">
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <a class="brand sidebar-brand" href="dashboard.html">
+            <span class="brand-mark">S</span>
+            <span>SafeGuard<span class="brand-ai"> AI</span></span>
+        </a>
+
+        <div class="side-label">WORKSPACE</div>
+
+        <nav class="side-nav">
+            <a class="nav-link" href="dashboard.html"><span>▦</span> Overview</a>
+            <a class="nav-link" href="scanner.html"><span>⌕</span> Message scanner</a>
+            <a class="nav-link" href="uploads.html"><span>▤</span> File & screenshot scan</a>
+            <a class="nav-link" href="url-qr.html"><span>⌗</span> URL & QR scanner</a>
+            <a class="nav-link" href="history.html"><span>◷</span> Scan history</a>
+        </nav>
+
+        <div class="side-label side-bottom-label">ACCOUNT</div>
+
+        <nav class="side-nav">
+            <a class="nav-link" href="profile.html"><span>◎</span> My profile</a>
+            <a class="nav-link active" href="settings.html"><span>⚙</span> Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="mini-avatar" id="sideAvatar">U</div>
+            <div class="side-user">
+                <strong class="user-name">Demo User</strong>
+                <small>Personal workspace</small>
+            </div>
+            <button class="icon-button logout-btn" type="button">↗</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <span class="top-kicker">ACCOUNT / PREFERENCES</span>
+                <h1>Settings</h1>
+            </div>
+
+            <div class="top-actions">
+                <span class="status-pill"><i></i> System ready</span>
+                <div class="top-avatar" id="topAvatar">U</div>
+            </div>
+        </header>
+
+        <div class="page-intro">
+            <h2>Workspace settings</h2>
+            <p class="muted">
+                Manage your account and access the available SafeGuard AI features.
+            </p>
+        </div>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h3>Account</h3>
+                    <p class="muted">View and manage your account information.</p>
+                </div>
+            </div>
+
+            <div class="panel-body">
+                <p><strong>Profile information</strong></p>
+                <p class="muted">
+                    View your registered account details and profile information.
+                </p>
+                <a class="text-link" href="profile.html">Go to My Profile →</a>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h3>Scan activity</h3>
+                    <p class="muted">
+                        Access your previous message, file, URL and QR scan results.
+                    </p>
+                </div>
+            </div>
+
+            <div class="panel-body">
+                <a class="text-link" href="history.html">View Scan History →</a>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h3>Security</h3>
+                    <p class="muted">
+                        Protect your account by signing out when you finish using the application.
+                    </p>
+                </div>
+            </div>
+
+            <div class="panel-body">
+                <button class="logout-btn" type="button">Logout</button>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

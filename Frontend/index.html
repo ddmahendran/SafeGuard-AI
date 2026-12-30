@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SafeGuard AI | Secure Message Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <section class="auth-brand">
+      <a class="brand brand-light" href="index.html"><span class="brand-mark">S</span><span>SafeGuard<span class="brand-ai"> AI</span></span></a>
+      <div class="auth-hero">
+        <span class="eyebrow light-eyebrow">SMARTER DIGITAL SAFETY</span>
+        <h1>Stay one step ahead of online threats.</h1>
+        <p>Analyze suspicious messages, identify harmful language, and make safer decisions with one simple workspace.</p>
+        <div class="trust-row"><span>✓ Scam detection</span><span>✓ Cyberbullying protection</span></div>
+      </div>
+      <div class="auth-foot">Your digital safety, made simpler.</div>
+    </section>
+    <section class="auth-form-side">
+      <div class="auth-form-wrap">
+        <div class="mobile-brand"><a class="brand" href="index.html"><span class="brand-mark">S</span><span>SafeGuard<span class="brand-ai"> AI</span></span></a></div>
+        <span class="eyebrow">WELCOME BACK</span>
+        <h2>Sign in to your account</h2>
+        <p class="muted">Enter your details to access your security dashboard.</p>
+        <form id="loginForm" class="form-stack">
+          <label for="email">Email address</label><input id="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          <label for="password">Password</label><div class="password-wrap"><input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" required><button type="button" class="show-password" data-toggle-password="password">Show</button></div>
+          <div class="form-between"><label class="check-label"><input type="checkbox" id="remember"> Remember me</label><a href="#" id="forgotLink">Forgot password?</a></div>
+          <button class="btn btn-primary btn-full" type="submit">Sign in <span>→</span></button>
+        </form>
+        <p class="auth-switch">Don't have an account? <a href="register.html">Create account</a></p>
+        <div class="demo-note"><strong>Frontend preview:</strong> Authentication is a visual prototype. Real account security will be added with Flask and a database.</div>
+      </div>
+    </section>
+  </main>
+  <script src="assets/js/auth.js"></script>
+</body></html>

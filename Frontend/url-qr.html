@@ -1,0 +1,112 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>URL & QR scanner | SafeGuard AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="app-page">
+<div class="app-layout">
+<aside class="sidebar">
+<a class="brand sidebar-brand" href="dashboard.html">
+<span class="brand-mark">S</span>
+<span>SafeGuard<span class="brand-ai"> AI</span></span>
+</a>
+<div class="side-label">WORKSPACE</div>
+<nav class="side-nav">
+<a class="nav-link" href="dashboard.html"><span>▦</span> Overview</a>
+<a class="nav-link" href="scanner.html"><span>⌕</span> Message scanner</a>
+<a class="nav-link" href="uploads.html"><span>▤</span> File & screenshot scan</a>
+<a class="nav-link active" href="url-qr.html"><span>⌗</span> URL & QR scanner</a>
+<a class="nav-link" href="history.html"><span>◷</span> Scan history</a>
+</nav>
+<div class="side-label side-bottom-label">ACCOUNT</div>
+<nav class="side-nav">
+<a class="nav-link" href="profile.html"><span>◎</span> My profile</a>
+<a class="nav-link" href="settings.html"><span>⚙</span> Settings</a>
+</nav>
+<div class="sidebar-bottom">
+<div class="mini-avatar" id="sideAvatar">U</div>
+<div class="side-user">
+<strong class="user-name">Demo User</strong>
+<small>Personal workspace</small>
+</div>
+<button class="icon-button logout-btn">↗</button>
+</div>
+</aside>
+
+<main class="main-content">
+<header class="topbar">
+<div>
+<span class="top-kicker">WORKSPACE / LINK SAFETY</span>
+<h1>URL & QR scanner</h1>
+</div>
+<div class="top-actions">
+<span class="status-pill"><i></i> System ready</span>
+<div class="top-avatar" id="topAvatar">U</div>
+</div>
+</header>
+
+<div class="page-intro">
+<h2>Pause before opening a link.</h2>
+<p class="muted">Review a website address or decode a QR image without visiting its destination.</p>
+</div>
+
+<div class="two-panels">
+<section class="panel">
+<div class="panel-heading">
+<div>
+<h3>Website URL check</h3>
+<p class="muted">Paste the full web address.</p>
+</div>
+<span class="quick-icon blue">↗</span>
+</div>
+<label class="field-label" for="urlInput">Website address</label>
+<input id="urlInput" type="url" placeholder="https://example.com">
+<button class="btn btn-primary space-top" id="checkUrl">Review URL</button>
+<div id="urlResult" class="inline-result hidden"></div>
+</section>
+
+<section class="panel">
+<div class="panel-heading">
+<div>
+<h3>QR code review</h3>
+<p class="muted">Choose an image containing a QR code.</p>
+</div>
+<span class="quick-icon green">⌗</span>
+</div>
+<div class="qr-upload">
+<span class="upload-symbol">▧</span>
+<p>Upload a QR code image</p>
+<label class="btn btn-outline file-button">
+Choose image
+<input type="file" id="qrInput" accept="image/png,image/jpeg">
+</label>
+<small id="qrFileName" class="muted">PNG or JPG</small>
+<button class="btn btn-primary space-top" id="scanQr">Scan QR code</button>
+<div id="qrLoading" class="inline-result hidden">
+<span class="muted">Decoding QR code...</span>
+</div>
+</div>
+<div id="qrResult" class="inline-result hidden"></div>
+</section>
+</div>
+
+<div class="info-strip">
+<span class="info-icon">ⓘ</span>
+<p><strong>Safety first:</strong> QR codes are decoded locally and inspected without automatically opening any destination URL.</p>
+</div>
+
+<footer class="app-footer">
+SafeGuard AI <span>•</span> URL reputation and QR decoding will be connected later.
+</footer>
+</main>
+</div>
+
+<script src="assets/js/app.js"></script>
+<script src="assets/js/urlqr.js"></script>
+</body>
+</html>

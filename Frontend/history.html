@@ -1,0 +1,240 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scan history | SafeGuard AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body class="app-page">
+<div class="app-layout">
+
+<aside class="sidebar">
+<a class="brand sidebar-brand" href="dashboard.html">
+<span class="brand-mark">S</span>
+<span>SafeGuard<span class="brand-ai"> AI</span></span>
+</a>
+
+<div class="side-label">WORKSPACE</div>
+
+<nav class="side-nav">
+<a class="nav-link" href="dashboard.html"><span>▦</span> Overview</a>
+<a class="nav-link" href="scanner.html"><span>⌕</span> Message scanner</a>
+<a class="nav-link" href="uploads.html"><span>▤</span> File & screenshot scan</a>
+<a class="nav-link" href="url-qr.html"><span>⌗</span> URL & QR scanner</a>
+<a class="nav-link active" href="history.html"><span>◷</span> Scan history</a>
+</nav>
+
+<div class="side-label side-bottom-label">ACCOUNT</div>
+
+<nav class="side-nav">
+<a class="nav-link" href="profile.html"><span>◎</span> My profile</a>
+<a class="nav-link" href="settings.html"><span>⚙</span> Settings</a>
+</nav>
+
+<div class="sidebar-bottom">
+<div class="mini-avatar" id="sideAvatar">U</div>
+<div class="side-user">
+<strong class="user-name">Demo User</strong>
+<small>Personal workspace</small>
+</div>
+<button class="icon-button logout-btn">↗</button>
+</div>
+</aside>
+
+<main class="main-content">
+
+<header class="topbar">
+<div>
+<span class="top-kicker">WORKSPACE / ACTIVITY</span>
+<h1>Scan history</h1>
+</div>
+<div class="top-actions">
+<span class="status-pill"><i></i> System ready</span>
+<div class="top-avatar" id="topAvatar">U</div>
+</div>
+</header>
+
+<div class="page-intro">
+<h2>Your analysis history.</h2>
+<p class="muted">Review previous checks and their sample outcomes.</p>
+</div>
+
+<section class="panel">
+<div class="panel-heading">
+<div>
+<h3>Recent scans</h3>
+<p class="muted">Your latest activity in this preview.</p>
+</div>
+<a class="text-link" href="scanner.html">New analysis →</a>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>ITEM</th>
+<th>TYPE</th>
+<th>RESULT</th>
+<th>DATE</th>
+</tr>
+</thead>
+<tbody id="history-body"></tbody>
+</table>
+</div>
+
+<p id="history-note" class="tiny muted"></p>
+</section>
+
+</main>
+</div>
+
+<script src="assets/js/app.js"></script>
+
+<script>
+(function () {
+  var body = document.getElementById('history-body');
+  var note = document.getElementById('history-note');
+
+  if (!body || !note) return;
+
+  function formatDate(iso) {
+    if (!iso) return '-';
+
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return iso;
+
+    var now = new Date();
+    var days = Math.floor((now - d) / 86400000);
+
+    if (days === 0) return 'Today';
+    if (days === 1) return 'Yesterday';
+    if (days === -1) return 'Tomorrow';
+
+    return d.toLocaleDateString(undefined, {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric'
+    });
+  }
+
+  function parseFlags(details) {
+    var d = String(details || '');
+    var scam = 0, bully = 0;
+    var m1 = /scam\s*=\s*([01])/.exec(d);
+    var m2 = /cyberbullying\s*=\s*([01])/.exec(d);
+    if (m1) scam = parseInt(m1[1], 10);
+    if (m2) bully = parseInt(m2[1], 10);
+    return { scam: scam, bully: bully };
+  }
+
+  function classifyScan(s) {
+    var type = String(s.type || '').toLowerCase();
+    var isMessage = (type === 'text' || type === 'file');
+    var r = String(s.result || '').toUpperCase();
+
+    if (isMessage) {
+      var f = parseFlags(s.details);
+      if (f.scam === 1 && f.bully === 1) return { cls: 'danger', text: 'Scam & cyberbullying' };
+      if (f.scam === 1) return { cls: 'danger', text: 'Possible scam' };
+      if (f.bully === 1) return { cls: 'warning', text: 'Cyberbullying detected' };
+      // neither flag: fall through (result should be LEGITIMATE -> Looks safe)
+    }
+
+    if (r === 'SCAM') return { cls: 'danger', text: 'Possible scam' };
+    if (r === 'LEGITIMATE') return { cls: 'safe', text: 'Looks safe' };
+    if (r.indexOf('CRITICAL') !== -1) return { cls: 'danger', text: 'Critical risk' };
+    if (r.indexOf('HIGH') !== -1) return { cls: 'danger', text: 'High risk' };
+    if (r.indexOf('MEDIUM') !== -1) return { cls: 'warning', text: 'Medium risk' };
+    if (r.indexOf('LOW') !== -1) return { cls: 'safe', text: 'Low risk' };
+    if (r.indexOf('UNVERIFIED') !== -1) return { cls: 'neutral', text: 'Unverified' };
+    return { cls: 'neutral', text: s.result || 'Unknown' };
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function previewText(s) {
+    var text = s.input_text || s.details || '';
+    text = String(text);
+    return text.length > 80 ? text.slice(0, 80) + '...' : text;
+  }
+
+  function typeLabel(t) {
+    var x = String(t || '').charAt(0).toUpperCase() +
+            String(t || '').slice(1);
+
+    return x || 'Scan';
+  }
+
+  function rowHtml(s) {
+    var ch = classifyScan(s);
+
+    return '<tr><td><strong>' +
+      esc(previewText(s)) +
+      '</strong></td><td>' +
+      esc(typeLabel(s.type)) +
+      '</td><td><span class="result-chip ' +
+      ch.cls +
+      '">' +
+      esc(ch.text) +
+      '</span></td><td>' +
+      esc(formatDate(s.date)) +
+      '</td></tr>';
+  }
+
+  async function loadHistory() {
+    try {
+      body.innerHTML =
+        '<tr><td colspan="4" class="muted" style="text-align:center">Loading history...</td></tr>';
+
+      note.textContent = '';
+
+      var res = await fetch('/api/history', {
+        credentials: 'same-origin'
+      });
+
+      if (res.status === 401) {
+        location.href = 'index.html';
+        return;
+      }
+
+      if (!res.ok) {
+        throw new Error('History request failed: ' + res.status);
+      }
+
+      var scans = await res.json();
+
+      if (!Array.isArray(scans) || scans.length === 0) {
+        body.innerHTML = '';
+        note.textContent =
+          'No scan history found. Your previous scans will appear here automatically.';
+        return;
+      }
+
+      note.textContent = '';
+      body.innerHTML = scans.map(rowHtml).join('');
+
+    } catch (err) {
+      body.innerHTML =
+        '<tr><td colspan="4" class="muted" style="text-align:center">Unable to load history. Please try again.</td></tr>';
+
+      note.textContent =
+        'If this keeps happening, log in again and retry.';
+    }
+  }
+
+  loadHistory();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+﻿@"
+venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+.pytest_cache/
+.coverage
+.DS_Store
+.vscode/
+backend/cache/
+"@ | Set-Content -Encoding utf8 .gitignore

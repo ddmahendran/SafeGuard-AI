@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | SafeGuard AI</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body class="app-page">
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <a class="brand sidebar-brand" href="dashboard.html">
+            <span class="brand-mark">S</span>
+            <span>SafeGuard<span class="brand-ai"> AI</span></span>
+        </a>
+
+        <div class="side-label">WORKSPACE</div>
+
+        <nav class="side-nav">
+            <a class="nav-link" href="dashboard.html"><span>▦</span> Overview</a>
+            <a class="nav-link" href="scanner.html"><span>⌕</span> Message scanner</a>
+            <a class="nav-link" href="uploads.html"><span>▤</span> File & screenshot scan</a>
+            <a class="nav-link" href="url-qr.html"><span>⌗</span> URL & QR scanner</a>
+            <a class="nav-link" href="history.html"><span>◷</span> Scan history</a>
+        </nav>
+
+        <div class="side-label side-bottom-label">ACCOUNT</div>
+
+        <nav class="side-nav">
+            <a class="nav-link active" href="profile.html"><span>◎</span> My profile</a>
+            <a class="nav-link" href="settings.html"><span>⚙</span> Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="mini-avatar" id="sideAvatar">U</div>
+            <div class="side-user">
+                <strong class="user-name">Loading...</strong>
+                <small>Personal workspace</small>
+            </div>
+            <button class="icon-button logout-btn" type="button">↗</button>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <span class="top-kicker">ACCOUNT / PROFILE</span>
+                <h1>My Profile</h1>
+            </div>
+
+            <div class="top-actions">
+                <span class="status-pill"><i></i> System ready</span>
+                <div class="top-avatar" id="topAvatar">U</div>
+            </div>
+        </header>
+
+        <div class="page-intro">
+            <h2>Your account at a glance.</h2>
+            <p class="muted">View your registered SafeGuard AI account details.</p>
+        </div>
+
+        <section class="panel">
+
+            <div class="profile-card">
+
+                <div class="profile-avatar" id="profileAvatar">U</div>
+
+                <div>
+                    <h3 id="profileName">Loading profile...</h3>
+                    <p class="muted" id="profileEmail">Please wait...</p>
+                </div>
+
+            </div>
+
+            <div class="profile-fields">
+
+                <div>
+                    <span>USERNAME</span>
+                    <strong id="accountUsername">Loading...</strong>
+                </div>
+
+                <div>
+                    <span>EMAIL ADDRESS</span>
+                    <strong id="accountEmail">Loading...</strong>
+                </div>
+
+                <div>
+                    <span>ACCOUNT TYPE</span>
+                    <strong>Personal workspace</strong>
+                </div>
+
+            </div>
+
+            <p id="profileMessage" class="muted" role="status"></p>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="assets/js/app.js"></script>
+
+<script>
+async function loadUserProfile() {
+
+    const message = document.getElementById("profileMessage");
+
+    try {
+
+        const response = await fetch("/api/profile", {
+            method: "GET",
+            headers: {
+                "Accept": "application/json"
+            },
+            credentials: "same-origin"
+        });
+
+        if (response.status === 401) {
+            window.location.href = "index.html";
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error("Unable to load profile.");
+        }
+
+        const user = await response.json();
+
+        const username = user.username || "User";
+        const email = user.email || "Not available";
+        const initial = username.trim().charAt(0).toUpperCase() || "U";
+
+        document.getElementById("profileName").textContent = username;
+        document.getElementById("profileEmail").textContent = email;
+
+        document.getElementById("accountUsername").textContent = username;
+        document.getElementById("accountEmail").textContent = email;
+
+        document.getElementById("profileAvatar").textContent = initial;
+        document.getElementById("sideAvatar").textContent = initial;
+        document.getElementById("topAvatar").textContent = initial;
+
+        document.querySelectorAll(".user-name").forEach(element => {
+            element.textContent = username;
+        });
+
+        message.textContent = "";
+
+    } catch (error) {
+
+        document.getElementById("profileName").textContent = "Profile unavailable";
+        document.getElementById("profileEmail").textContent = "";
+        document.getElementById("accountUsername").textContent = "Unavailable";
+        document.getElementById("accountEmail").textContent = "Unavailable";
+
+        message.textContent = "Unable to load your profile. Please refresh or sign in again.";
+
+        console.error("Profile loading error:", error);
+    }
+}
+
+loadUserProfile();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>File scanner | SafeGuard AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="app-page">
+<div class="app-layout">
+<aside class="sidebar">
+<a class="brand sidebar-brand" href="dashboard.html">
+<span class="brand-mark">S</span>
+<span>SafeGuard<span class="brand-ai"> AI</span></span>
+</a>
+<div class="side-label">WORKSPACE</div>
+<nav class="side-nav">
+<a class="nav-link" href="dashboard.html"><span>▦</span> Overview</a>
+<a class="nav-link" href="scanner.html"><span>⌕</span> Message scanner</a>
+<a class="nav-link active" href="uploads.html"><span>▤</span> File & screenshot scan</a>
+<a class="nav-link" href="url-qr.html"><span>⌗</span> URL & QR scanner</a>
+<a class="nav-link" href="history.html"><span>◷</span> Scan history</a>
+</nav>
+<div class="side-label side-bottom-label">ACCOUNT</div>
+<nav class="side-nav">
+<a class="nav-link" href="profile.html"><span>◎</span> My profile</a>
+<a class="nav-link" href="settings.html"><span>⚙</span> Settings</a>
+</nav>
+<div class="sidebar-bottom">
+<div class="mini-avatar" id="sideAvatar">U</div>
+<div class="side-user">
+<strong class="user-name">Demo User</strong>
+<small>Personal workspace</small>
+</div>
+<button class="icon-button logout-btn">↗</button>
+</div>
+</aside>
+
+<main class="main-content">
+<header class="topbar">
+<div>
+<span class="top-kicker">WORKSPACE / FILE ANALYSIS</span>
+<h1>File & screenshot scanner</h1>
+</div>
+<div class="top-actions">
+<span class="status-pill"><i></i> System ready</span>
+<div class="top-avatar" id="topAvatar">U</div>
+</div>
+</header>
+
+<div class="page-intro">
+<h2>Analyze files in one place.</h2>
+<p class="muted">Upload screenshots, documents or supported email exports for review.</p>
+</div>
+
+<section class="panel upload-panel">
+<div class="upload-tabs">
+<button class="upload-tab active" data-upload-tab="single">Screenshot & document</button>
+<button class="upload-tab" data-upload-tab="bulk">Bulk files</button>
+</div>
+
+<div class="drop-zone" id="dropZone">
+<div class="upload-symbol">⇧</div>
+<h3>Drag and drop files here</h3>
+<p class="muted">or choose files from your device</p>
+<label class="btn btn-outline file-button">
+Choose files
+<input type="file" id="fileInput" multiple accept=".png,.jpg,.jpeg,.pdf,.docx,.txt,.eml,.mbox,.csv,.xlsx">
+</label>
+<p class="tiny muted">Supported: PNG, JPG, PDF, DOCX, TXT, EML, MBOX, CSV and XLSX</p>
+</div>
+
+<div id="fileList" class="file-list"></div>
+
+<div class="upload-bottom">
+<span class="muted tiny">Files are only selected in this frontend preview; no upload occurs yet.</span>
+<button class="btn btn-primary" id="prepareFiles" disabled>Prepare scan →</button>
+</div>
+
+<div id="uploadMessage" class="inline-message"></div>
+</section>
+
+<section class="info-strip">
+<span class="info-icon">ⓘ</span>
+<p><strong>Privacy reminder:</strong> Only upload files you are allowed to analyze. Avoid sharing passwords, OTPs, or sensitive personal information.</p>
+</section>
+
+<footer class="app-footer">
+SafeGuard AI <span>•</span> File extraction and OCR will be implemented in the Flask backend.
+</footer>
+</main>
+</div>
+
+<script src="assets/js/app.js"></script>
+<script src="assets/js/uploads.js"></script>
+</body>
+</html>
