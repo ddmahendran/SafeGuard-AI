@@ -20,7 +20,6 @@
     scamAcc: document.getElementById("scamAcc"),
     cyberAcc: document.getElementById("cyberAcc"),
     testSamples: document.getElementById("testSamples"),
-    evalDate: document.getElementById("evalDate"),
     scamName: document.getElementById("scamName"),
     scamSubtitle: document.getElementById("scamSubtitle"),
     scamStatus: document.getElementById("scamStatus"),
@@ -87,17 +86,6 @@
       day: "2-digit",
       hour: "2-digit",
       minute: "2-digit"
-    });
-  }
-
-  function fmtDateOnly(value) {
-    if (!value) return "—";
-    var d = new Date(value);
-    if (isNaN(d.getTime())) return String(value);
-    return d.toLocaleDateString(undefined, {
-      year: "numeric",
-      month: "short",
-      day: "2-digit"
     });
   }
 
@@ -321,9 +309,6 @@
     if (method.scored_on) {
       rows.push(["Scored on", String(method.scored_on)]);
     }
-
-    var evalDate = data && (data.evaluation_date || data.generated_at);
-    if (evalDate) rows.push(["Evaluation date", fmtDateTime(evalDate)]);
     if (data && data.generated_at && data.evaluation_date && data.generated_at !== data.evaluation_date) {
       rows.push(["Results generated", fmtDateTime(data.generated_at)]);
     }
@@ -591,13 +576,6 @@
     if (scam && scam.test_set && isNumber(scam.test_set.size)) testTotal += scam.test_set.size;
     if (cyber && cyber.test_set && isNumber(cyber.test_set.size)) testTotal += cyber.test_set.size;
     el.testSamples.textContent = (scam || cyber) ? fmtNum(testTotal) : "—";
-
-    var evalDate = data.evaluation_date ||
-      (scam && scam.evaluation_date) ||
-      (cyber && cyber.evaluation_date) ||
-      data.generated_at ||
-      null;
-    el.evalDate.textContent = evalDate ? fmtDateOnly(evalDate) : "—";
 
     renderModel(
       "scam", el.scamName, el.scamSubtitle, el.scamStatus, el.scamUpdated, el.scamMetrics,
