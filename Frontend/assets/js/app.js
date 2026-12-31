@@ -1,5 +1,5 @@
 
-// SafeGuard AI - Shared application functionality
+// SafeGuard web - Shared application functionality
 
 async function loadCurrentUser() {
     try {

@@ -1,5 +1,5 @@
 """
-Labelled test suite for SafeGuard AI URL detection (Phase 4).
+Labelled test suite for SafeGuard web URL detection (Phase 4).
 
 Each case has a ground-truth label. We map predicted classification to a binary
 "malicious/suspicious" decision for the confusion matrix:

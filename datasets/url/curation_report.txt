@@ -1,0 +1,15 @@
+SafeGuard URL dataset curation report (Step 2)
+Seed: 42  Ratios: (0.7, 0.15, 0.15)  BENIGN_CAP: 20000
+Parsed: malicious(OpenPhish)=300 benign(Tranco)=20000
+Unique valid records: 20300
+Label counts: malicious(1)=300 benign(0)=20000
+Skipped invalid reasons: {}
+Cross-source conflicts resolved to malicious: 0
+
+Split by registered domain (no leakage):
+  train: total=14193 malicious=198 benign=13995
+  val: total=3065 malicious=46 benign=3019
+  test: total=3042 malicious=56 benign=2986
+
+Note: Tranco entries are real domains from a free ranking; the canonical
+root URL https://<domain>/ is formed. URLs are never opened/fetched.

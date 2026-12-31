@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Model Performance | SafeGuard web</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .mp-loading,.mp-error{display:flex;gap:16px;align-items:flex-start;padding:18px 4px 8px}
+  .mp-spinner{width:26px;height:26px;border-radius:50%;border:3px solid #e3e9f2;border-top-color:#2563eb;animation:mpspin .8s linear infinite;flex:0 0 auto}
+  @keyframes mpspin{to{transform:rotate(360deg)}}
+  .mp-error-icon{width:34px;height:34px;border-radius:50%;background:#fff0f1;color:#d64b56;display:grid;place-items:center;font-weight:800;font-size:18px;flex:0 0 auto}
+  .mp-error strong{display:block;font-size:14px;margin-bottom:4px}
+  .mp-error p{margin:0 0 8px;font-size:12px}
+  .mp-error-list{margin:0 0 12px;padding-left:18px;font-size:11px;color:var(--muted)}
+  .mp-heading-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .mp-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+  .metric-card{border:1px solid var(--line);border-radius:10px;padding:13px 14px;background:#fbfcfe;min-width:0}
+  .metric-card .metric-label{font-size:9px;letter-spacing:.8px;text-transform:uppercase;color:#8a95a8;font-weight:800}
+  .metric-card .metric-value{font-size:22px;font-weight:800;letter-spacing:-.6px;margin:6px 0 2px}
+  .metric-card .metric-foot{font-size:10px;color:var(--muted)}
+  .metric-card.accent{background:#f2f7ff;border-color:#dbe7ff}
+  .metric-card.accent .metric-value{color:#1d5fd0}
+  .mp-subgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .mp-sub{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fbfcfe;font-size:11px}
+  .mp-sub .mp-sub-head{font-size:9px;letter-spacing:.8px;text-transform:uppercase;color:#8a95a8;font-weight:800;margin-bottom:6px}
+  .mp-sub .mp-sub-row{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-bottom:1px dashed #e7ebf2}
+  .mp-sub .mp-sub-row:last-child{border-bottom:0}
+  .mp-sub .mp-sub-row span:first-child{color:var(--muted)}
+  .mp-sub .mp-sub-row span:last-child{font-weight:700;text-align:right}
+  .mp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .mp-card{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fbfcfe;min-width:0}
+  .mp-card h4{font-size:11px;margin:0 0 4px;letter-spacing:.4px;text-transform:uppercase;color:#4b5870}
+  .mp-card .muted{margin:0 0 10px}
+  .confusion-table{width:100%;border-collapse:collapse;font-size:11px}
+  .confusion-table th,.confusion-table td{padding:8px 9px;border-bottom:1px solid #eef1f6;text-align:center}
+  .confusion-table thead th{font-size:8px;letter-spacing:.6px;color:#8a95a8;font-weight:800;border-bottom:1px solid #e3e8ef}
+  .confusion-table tbody th{text-align:left;font-weight:600;color:#4b5870;white-space:normal}
+  .confusion-table .cell-count{font-weight:800}
+  .confusion-table .cell-pct{font-size:9px;color:var(--muted);display:block}
+  .heatmap-0{background:#f7f9fc}
+  .heatmap-1{background:#e3eeff}
+  .heatmap-2{background:#b9d4ff}
+  .heatmap-3{background:#6ea8f5;color:#fff}
+  .heatmap-4{background:#2f6fd0;color:#fff}
+  .cm-summary{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:10px;color:var(--muted)}
+  .cm-summary b{color:var(--ink)}
+  .report-table{width:100%;border-collapse:collapse;font-size:11px}
+  .report-table th,.report-table td{padding:7px 8px;border-bottom:1px solid #eef1f6;text-align:right;white-space:nowrap}
+  .report-table th:first-child,.report-table td:first-child{text-align:left}
+  .report-table thead th{font-size:8px;letter-spacing:.6px;color:#8a95a8;font-weight:800}
+  .report-table tr.accuracy-row td{font-weight:800;background:#f7f9fc}
+  .report-table tr.macro-row td,.report-table tr.weighted-row td{background:#fbfcfe;font-style:italic}
+  .dataset-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 18px;font-size:11px}
+  .dataset-grid .row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed #e7ebf2;padding:5px 0}
+  .dataset-grid .row span:first-child{color:var(--muted)}
+  .dataset-grid .row span:last-child{font-weight:700;text-align:right}
+  .method-text{font-size:12px;line-height:1.7;margin:0 0 12px}
+  .method-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 18px;font-size:11px}
+  .method-grid .row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed #e7ebf2;padding:5px 0}
+  .method-grid .row span:first-child{color:var(--muted)}
+  .method-grid .row span:last-child{font-weight:700;text-align:right}
+  .mp-chart-wrap{position:relative;height:260px;margin-top:14px}
+  .mp-chart-message{color:var(--muted);font-size:12px;text-align:center;padding:40px 0}
+  .table-scroll{overflow-x:auto;margin-top:10px}
+  .dataset-table{width:100%;border-collapse:collapse;font-size:11px}
+  .dataset-table th,.dataset-table td{padding:8px 9px;border-bottom:1px solid #eef1f6;text-align:left;white-space:nowrap}
+  .dataset-table thead th{font-size:8px;letter-spacing:.6px;color:#8a95a8;font-weight:800}
+  .dataset-table tbody tr:last-child td{border-bottom:0}
+  .mp-empty{color:var(--muted);font-size:12px;padding:14px 0;text-align:center}
+  @media(max-width:900px){
+    .mp-metrics{grid-template-columns:repeat(2,1fr)}
+    .mp-grid,.mp-subgrid{grid-template-columns:1fr}
+    .method-grid,.dataset-grid{grid-template-columns:1fr}
+  }
+  @media(max-width:520px){
+    .mp-metrics{grid-template-columns:1fr 1fr}
+    .metric-card .metric-value{font-size:18px}
+  }
+</style>
+</head>
+<body class="app-page">
+<div class="app-layout">
+<aside class="sidebar" id="sidebar">
+<a class="brand sidebar-brand" href="dashboard.html">
+<span class="brand-mark">S</span>
+<span>SafeGuard<span class="brand-ai"> web</span></span>
+</a>
+<div class="side-label">WORKSPACE</div>
+<nav class="side-nav">
+<a class="nav-link" href="dashboard.html"><span>▦</span> Overview</a>
+<a class="nav-link" href="scanner.html"><span>⌕</span> Message scanner</a>
+<a class="nav-link" href="uploads.html"><span>▤</span> File &amp; screenshot scan</a>
+<a class="nav-link" href="url-qr.html"><span>⌗</span> URL &amp; QR scanner</a>
+<a class="nav-link" href="history.html"><span>◷</span> Scan history</a>
+<a class="nav-link active" href="model-performance.html"><span>◍</span> Model performance</a>
+</nav>
+<div class="side-label side-bottom-label">ACCOUNT</div>
+<nav class="side-nav">
+<a class="nav-link" href="profile.html"><span>◎</span> My profile</a>
+<a class="nav-link" href="settings.html"><span>⚙</span> Settings</a>
+</nav>
+<div class="sidebar-bottom">
+<div class="mini-avatar" id="sideAvatar">U</div>
+<div class="side-user">
+<strong class="user-name">Demo User</strong>
+<small>Personal workspace</small>
+</div>
+<button class="icon-button logout-btn" id="logoutBtn" title="Sign out">↗</button>
+</div>
+</aside>
+<main class="main-content">
+<header class="topbar">
+<button class="mobile-menu" id="menuBtn">☰</button>
+<div>
+<span class="top-kicker">MODEL / EVALUATION</span>
+<h1>Model Performance</h1>
+</div>
+<div class="top-actions">
+<span class="status-pill" id="statusPill"><i></i> Loading metrics</span>
+<div class="top-avatar" id="topAvatar">U</div>
+</div>
+</header>
+
+<div class="page-intro">
+<h2>Model performance &amp; evaluation.</h2>
+<p class="muted">Inspect held-out accuracy, precision, recall, F1-score, confusion matrices and classification reports for the saved Scam and Cyberbullying models.</p>
+</div>
+
+<section class="panel" id="loadingState">
+<div class="panel-heading">
+<div>
+<h3>Loading evaluation data</h3>
+<p class="muted">Fetching results from the evaluation service…</p>
+</div>
+<span class="subtle-tag">Loading</span>
+</div>
+<div class="mp-loading">
+<div class="mp-spinner" aria-hidden="true"></div>
+<div>
+<strong>Loading metrics…</strong>
+<p class="muted tiny" style="margin:4px 0 0">This may take a moment the first time the evaluation is computed.</p>
+</div>
+</div>
+</section>
+
+<section class="panel" id="errorState" style="display:none">
+<div class="panel-heading">
+<div>
+<h3>Evaluation unavailable</h3>
+<p class="muted" id="errorReason">The evaluation service could not provide results.</p>
+</div>
+<span class="subtle-tag">Unavailable</span>
+</div>
+<div class="mp-error">
+<div class="mp-error-icon" aria-hidden="true">!</div>
+<div>
+<strong>No evaluation data to display.</strong>
+<p class="muted" id="errorDetail">Metrics are never fabricated. Please check that the saved models and datasets are present, then retry.</p>
+<ul class="mp-error-list" id="errorList"></ul>
+<button class="btn btn-primary" id="retryBtn" type="button">Retry</button>
+</div>
+</div>
+</section>
+
+<div id="evalContent" style="display:none">
+
+<section class="stats-grid" aria-label="Evaluation summary">
+<article class="stat-card">
+<div class="stat-head">
+<span>Scam accuracy</span>
+<span class="stat-icon blue">⌕</span>
+</div>
+<strong id="scamAcc">—</strong>
+<small class="stat-foot">Scam Detection model</small>
+</article>
+<article class="stat-card">
+<div class="stat-head">
+<span>Cyberbullying accuracy</span>
+<span class="stat-icon red">♡</span>
+</div>
+<strong id="cyberAcc">—</strong>
+<small class="stat-foot">Cyberbullying Detection model</small>
+</article>
+<article class="stat-card">
+<div class="stat-head">
+<span>Test samples</span>
+<span class="stat-icon green">▤</span>
+</div>
+<strong id="testSamples">—</strong>
+<small class="stat-foot">Combined held-out test size</small>
+</article>
+<article class="stat-card">
+<div class="stat-head">
+<span>Evaluation date</span>
+<span class="stat-icon orange">◷</span>
+</div>
+<strong id="evalDate">—</strong>
+<small class="stat-foot">Latest evaluation (UTC)</small>
+</article>
+</section>
+
+<section class="panel" id="scamPanel">
+<div class="panel-heading">
+<div>
+<h3 id="scamName">Scam Detection</h3>
+<p class="muted" id="scamSubtitle">Held-out test performance</p>
+</div>
+<div class="mp-heading-actions">
+<span class="result-chip neutral" id="scamStatus">Loading</span>
+<span class="subtle-tag" id="scamUpdated">—</span>
+</div>
+</div>
+<div class="inline-message" id="scamNotice" style="display:none;margin-top:12px"></div>
+<div class="mp-metrics" id="scamMetrics"></div>
+<div class="mp-subgrid">
+<div class="mp-sub">
+<div class="mp-sub-head">Macro average</div>
+<div id="scamMacro"></div>
+</div>
+<div class="mp-sub">
+<div class="mp-sub-head">Weighted average</div>
+<div id="scamWeighted"></div>
+</div>
+</div>
+<div class="mp-grid">
+<article class="mp-card">
+<h4>Confusion matrix</h4>
+<p class="muted tiny">Rows: actual · Columns: predicted</p>
+<div id="scamConfusion"></div>
+</article>
+<article class="mp-card">
+<h4>Classification report</h4>
+<div id="scamReport"></div>
+</article>
+</div>
+<article class="mp-card" style="margin-top:14px">
+<h4>Dataset &amp; split</h4>
+<div class="dataset-grid" id="scamDataset"></div>
+</article>
+</section>
+
+<section class="panel" id="cyberPanel">
+<div class="panel-heading">
+<div>
+<h3 id="cyberName">Cyberbullying Detection</h3>
+<p class="muted" id="cyberSubtitle">Held-out test performance</p>
+</div>
+<div class="mp-heading-actions">
+<span class="result-chip neutral" id="cyberStatus">Loading</span>
+<span class="subtle-tag" id="cyberUpdated">—</span>
+</div>
+</div>
+<div class="inline-message" id="cyberNotice" style="display:none;margin-top:12px"></div>
+<div class="mp-metrics" id="cyberMetrics"></div>
+<div class="mp-subgrid">
+<div class="mp-sub">
+<div class="mp-sub-head">Macro average</div>
+<div id="cyberMacro"></div>
+</div>
+<div class="mp-sub">
+<div class="mp-sub-head">Weighted average</div>
+<div id="cyberWeighted"></div>
+</div>
+</div>
+<div class="mp-grid">
+<article class="mp-card">
+<h4>Confusion matrix</h4>
+<p class="muted tiny">Rows: actual · Columns: predicted</p>
+<div id="cyberConfusion"></div>
+</article>
+<article class="mp-card">
+<h4>Classification report</h4>
+<div id="cyberReport"></div>
+</article>
+</div>
+<article class="mp-card" style="margin-top:14px">
+<h4>Dataset &amp; split</h4>
+<div class="dataset-grid" id="cyberDataset"></div>
+</article>
+</section>
+
+<section class="panel">
+<div class="panel-heading">
+<div>
+<h3>Metric comparison</h3>
+<p class="muted">Positive-class metrics across both saved models.</p>
+</div>
+<span class="subtle-tag">Test split</span>
+</div>
+<div class="mp-chart-wrap">
+<canvas id="metricsChart"></canvas>
+<div class="mp-chart-message" id="metricsChartMessage" style="display:none">Chart library unavailable to load the graph.</div>
+</div>
+</section>
+
+<section class="panel">
+<div class="panel-heading">
+<div>
+<h3>Evaluation methodology</h3>
+<p class="muted">How the saved models were evaluated.</p>
+</div>
+<span class="subtle-tag">Methodology</span>
+</div>
+<p class="method-text" id="methodologyText">Methodology details were not provided by the evaluation service.</p>
+<div class="method-grid" id="methodologyGrid"></div>
+</section>
+
+<section class="panel">
+<div class="panel-heading">
+<div>
+<h3>Dataset overview</h3>
+<p class="muted">Dataset size and held-out test sample counts.</p>
+</div>
+<a class="text-link" href="scanner.html">Run a scan →</a>
+</div>
+<div class="table-scroll">
+<table class="dataset-table">
+<thead>
+<tr>
+<th>MODEL</th>
+<th>DATASET</th>
+<th>TOTAL</th>
+<th>TRAIN</th>
+<th>TEST</th>
+<th>CLASS DISTRIBUTION (FULL / TEST)</th>
+</tr>
+</thead>
+<tbody id="datasetTableBody">
+<tr><td colspan="6" class="mp-empty">Loading dataset information…</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+</div>
+</main>
+</div>
+<footer class="app-footer">
+SafeGuard web <span>•</span> Evaluation results are computed from the saved models on a reproduced held-out split; not a guarantee of real-world performance.
+</footer>
+
+<script src="assets/vendor/chart.umd.min.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/model-performance.js"></script>
+</body>
+</html>

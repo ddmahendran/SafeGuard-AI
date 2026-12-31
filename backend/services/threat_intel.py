@@ -48,7 +48,7 @@ DEFAULT_TTL_SECONDS = 24 * 60 * 60
 # Safety limits for the download itself (the feed is small text).
 MAX_FEED_BYTES = 2 * 1024 * 1024  # 2 MB cap
 DOWNLOAD_TIMEOUT = (5, 15)       # (connect, read) seconds
-USER_AGENT = "SafeGuardAI/1.0 (+free-threat-intel)"
+USER_AGENT = "SafeGuardWeb/1.0 (+free-threat-intel)"
 
 # The community feed 302-redirects to an official mirror. We follow redirects
 # ONLY to these known free feed hosts over HTTPS, and only a few hops. This keeps

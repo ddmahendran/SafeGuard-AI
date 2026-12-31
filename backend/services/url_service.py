@@ -1,5 +1,5 @@
 """
-SafeGuard AI - static URL inspection service (phishing / malicious URL heuristics).
+SafeGuard web - static URL inspection service (phishing / malicious URL heuristics).
 
 Design goals (public-safety focused):
 - HTTPS is NOT treated as evidence of legitimacy (phishing uses HTTPS too).
@@ -669,10 +669,18 @@ def inspect_url(url, phish_feed=None):
         strong_count += 1
 
     # 5. Suspicious registrable domain (blocklist)
-    if reg_domain in SUSPICIOUS_REGISTRABLE and reg_domain not in GENERIC_SUFFIXES:
-        add(f"Known-abuse / free-hosting registrable domain: {reg_domain}",
+    #    For free-hosting suffixes (e.g. vercel.app, github.io, pages.dev) the
+    #    registrable domain is computed as <subdomain>.vercel.app, so also match
+    #    on the public suffix itself to catch phishing subdomains hosted there.
+    _suspicious_host = None
+    if reg_domain in SUSPICIOUS_REGISTRABLE:
+        _suspicious_host = reg_domain
+    elif public_suffix in SUSPICIOUS_REGISTRABLE:
+        _suspicious_host = public_suffix
+    if _suspicious_host and reg_domain not in GENERIC_SUFFIXES:
+        add(f"Known-abuse / free-hosting domain: {_suspicious_host}",
             W_SUSPICIOUS_REGISTRABLE,
-            {"type": "registrable", "value": reg_domain,
+            {"type": "registrable", "value": _suspicious_host,
              "reason": "Domain is commonly used for abuse/hosting"})
 
     # 6. Suspicious TLD

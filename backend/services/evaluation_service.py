@@ -1,5 +1,5 @@
 """
-Model evaluation service for SafeGuard AI (Scam + Cyberbullying).
+Model evaluation service for SafeGuard web (Scam + Cyberbullying).
 
 This module EVALUATES the already-trained, saved models. It does NOT retrain or
 modify any model. It reproduces the exact deterministic stratified train/test

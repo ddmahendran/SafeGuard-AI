@@ -1,6 +1,6 @@
-# SafeGuard AI — Frontend Preview
+# SafeGuard web — Frontend Preview
 
-A multi-page, responsive light-theme frontend prototype for the SafeGuard AI scam-message and cyberbullying protection project.
+A multi-page, responsive light-theme frontend prototype for the SafeGuard web scam-message and cyberbullying protection project.
 
 ## Pages
 - `index.html` — Sign in

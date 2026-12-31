@@ -1,0 +1,4 @@
+URL rule-based evaluation (test split)
+Records: total=3042 malicious=56 benign=2986
+Confusion (TN=2891 FP=95 FN=35 TP=21)
+Accuracy=0.9573 Precision=0.1810 Recall=0.3750 F1=0.2442
